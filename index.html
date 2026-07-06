@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Camera Demo</title>
+</head>
+<body>
+
+<h2>Camera Demo</h2>
+
+<video id="video" width="640" height="480" autoplay playsinline></video>
+<br><br>
+
+<button onclick="startCamera()">Open Camera</button>
+
+<script>
+async function startCamera() {
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false
+        });
+
+        document.getElementById("video").srcObject = stream;
+    } catch (err) {
+        alert("Camera permission denied.");
+        console.log(err);
+    }
+}
+</script>
+
+</body>
+</html>
